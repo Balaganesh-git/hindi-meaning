@@ -29,7 +29,7 @@ python3 -m http.server 8000
 ```
 On Windows, use python instead of python3. Then open http://localhost:8000.
 
-3. Optional: run the tests (needs Node.js 18 or newer)
+3. Optional: run the tests (needs Node.js 18 or newer).
 
 ```bash
 npm test
