@@ -1,0 +1,11 @@
+{
+  "name": "hindi-meaning",
+  "version": "1.0.0",
+  "description": "Understand Hindi sentences (Devanagari or romanized/Hinglish) in English.",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/",
+    "start": "python3 -m http.server 8000"
+  },
+  "license": "MIT"
+}

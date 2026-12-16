@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hindi Meaning – Understand Hindi sentences in English</title>
+  <meta name="description" content="Paste Hindi in Devanagari (आप कैसे हैं) or Roman letters (aap kaise hain) and get the English meaning, pronunciation and a word-by-word breakdown.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>अ</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1><span class="logo" aria-hidden="true">अ→A</span> Hindi Meaning</h1>
+      <p class="tagline">Type or paste Hindi — in <strong>देवनागरी</strong> or in <strong>English letters</strong> (Hinglish) — and understand what it means in English.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card" aria-labelledby="input-title">
+      <div class="card-head">
+        <h2 id="input-title">Hindi text</h2>
+        <span id="script-chip" class="chip" title="Detected writing system">Waiting for input…</span>
+      </div>
+
+      <label for="hindi-input" class="sr-only">Hindi text to translate</label>
+      <textarea id="hindi-input" rows="4" maxlength="2000" spellcheck="false" autocomplete="off"
+        placeholder="e.g.  आप कैसे हैं?   or   aap kaise hain?   or   mujhe bhook lagi hai"></textarea>
+      <p id="preview" class="preview" aria-live="polite" hidden></p>
+
+      <div class="controls">
+        <div class="buttons">
+          <button id="translate-btn" class="btn primary" type="button">Translate <kbd>Ctrl</kbd>+<kbd>Enter</kbd></button>
+          <button id="mic-btn" class="btn" type="button" title="Speak in Hindi" hidden>🎤 Speak</button>
+          <button id="clear-btn" class="btn ghost" type="button">Clear</button>
+        </div>
+        <div class="options">
+          <label>Input
+            <select id="mode-select">
+              <option value="auto">Auto-detect</option>
+              <option value="devanagari">Devanagari (हिंदी)</option>
+              <option value="roman">Romanized (hindi)</option>
+            </select>
+          </label>
+          <label>Engine
+            <select id="engine-select">
+              <option value="online">Online (best quality)</option>
+              <option value="offline">Offline (built-in)</option>
+            </select>
+          </label>
+          <span id="char-count" class="muted">0 / 2000</span>
+        </div>
+      </div>
+
+      <div class="examples" aria-label="Examples">
+        <span class="muted">Try:</span>
+        <button type="button" class="example">आप कैसे हैं?</button>
+        <button type="button" class="example">mujhe bhook lagi hai</button>
+        <button type="button" class="example">kya aap angrezi bolte hain</button>
+        <button type="button" class="example">मेरा नाम राहुल है</button>
+        <button type="button" class="example">yeh kitne ka hai</button>
+        <button type="button" class="example">देर आए दुरुस्त आए</button>
+      </div>
+    </section>
+
+    <section id="result" class="card result" aria-live="polite" hidden>
+      <div class="card-head">
+        <h2>English meaning</h2>
+        <span id="engine-badge" class="chip"></span>
+      </div>
+      <div class="meaning-row">
+        <p id="meaning" class="meaning"></p>
+        <div class="icon-buttons">
+          <button id="speak-en" class="icon-btn" type="button" title="Listen in English" aria-label="Listen in English">🔊</button>
+          <button id="copy-btn" class="icon-btn" type="button" title="Copy meaning" aria-label="Copy meaning">📋</button>
+        </div>
+      </div>
+      <p id="approx-note" class="note" hidden>⚠️ Approximate meaning built from the word list below. Switch the engine to <em>Online</em> for a natural translation.</p>
+      <p id="error-note" class="note" hidden></p>
+
+      <dl class="forms">
+        <div>
+          <dt>In Hindi script</dt>
+          <dd><span id="dev-form" lang="hi"></span> <button id="speak-hi" class="icon-btn small" type="button" title="Listen in Hindi" aria-label="Listen in Hindi">🔊</button></dd>
+        </div>
+        <div>
+          <dt>Pronunciation</dt>
+          <dd id="roman-form"></dd>
+        </div>
+      </dl>
+
+      <details id="words-details" open>
+        <summary>Word-by-word meaning</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Hindi</th><th>Say it as</th><th>Meaning</th></tr></thead>
+            <tbody id="words-body"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="history-title" id="history-card" hidden>
+      <div class="card-head">
+        <h2 id="history-title">Recent</h2>
+        <button id="clear-history" class="btn ghost small" type="button">Clear history</button>
+      </div>
+      <ul id="history" class="history"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="phrasebook-title">
+      <div class="card-head">
+        <h2 id="phrasebook-title">Common Hindi phrases</h2>
+        <label class="sr-only" for="phrase-search">Search phrases</label>
+        <input id="phrase-search" type="search" placeholder="Search (e.g. thank, kaise, पानी)">
+      </div>
+      <ul id="phrasebook" class="phrasebook"></ul>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Online mode sends your text to Google Translate / Google Input Tools (fallback: MyMemory) directly from your browser. Offline mode never leaves your device and uses a built-in dictionary of common words and phrases.</p>
+    <p>Tip: Hindi written in English letters varies a lot — <em>nahi / nahin / nhi</em> all work.</p>
+  </footer>
+
+  <script src="js/translit.js"></script>
+  <script src="js/dictionary.js"></script>
+  <script src="js/translator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
