@@ -10,7 +10,7 @@ Type or paste Hindi **in Devanagari** (`आप कैसे हैं?`) **or sp
 - 🔊 listen to the English meaning or the Hindi sentence, 🎤 speak Hindi into the mic (supported browsers), 📋 copy
 - a searchable list of **common Hindi phrases**, recent history, and shareable links (`?q=...`)
 
-**Live site:** https://balaganesh-git.github.io/hindi-meaning/
+**Live site:** https://balaganesh-git.github.io/hindi-meaning/ (after GitHub Pages is enabled — see [Deploy](#deploy-github-pages))
 
 ## How it works
 
@@ -29,6 +29,10 @@ python3 -m http.server 8000   # or: npm start
 ```
 
 You can also just open `index.html` directly in a browser.
+
+## Deploy (GitHub Pages)
+
+In the repository go to **Settings → Pages**, set **Source** to *Deploy from a branch*, choose **`main`** and **`/ (root)`**, and save. The site will be published at https://balaganesh-git.github.io/hindi-meaning/.
 
 ## Tests
 
